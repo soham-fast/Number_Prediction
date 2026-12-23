@@ -1,145 +1,149 @@
-# Handwritten Digit Recognition using Machine Learning
+# ✍️ DigitAI – Handwritten Digit Recognition
 
-A machine learning project that recognizes handwritten digits (0–9) using supervised learning algorithms and the Scikit-learn Digits dataset.
+An end-to-end Machine Learning project that recognizes handwritten digits (0–9) using a Convolutional Neural Network (CNN), with an interactive Streamlit application.
 
-The project explores data preprocessing, model training, performance comparison, and classification evaluation to identify the most effective model for handwritten digit recognition.
+## 🚀 Project Overview
 
-## Project Overview
+DigitAI allows users to draw a handwritten digit on an interactive canvas and receive an AI-powered prediction along with its confidence score and probability distribution.
 
-Handwritten digit recognition is a multi-class classification problem in which a machine learning model identifies numerical digits from image pixel values.
+The CNN model is trained on the MNIST dataset and achieves **98.99% test accuracy** after 5 epochs.
 
-This project uses the Scikit-learn Digits dataset, containing 8×8 grayscale images represented as 64 numerical features.
+## ✨ Features
 
-**Key highlights:**
-- Dataset containing 1,797 handwritten digit samples.
-- Classification across 10 digit classes (0–9).
-- Comparison of four supervised machine learning algorithms.
-- Model evaluation using accuracy, precision, recall, and F1-score.
-- Visual analysis through confusion matrices and sample predictions.
+- Interactive handwritten digit drawing canvas.
+- CNN-based digit prediction (0–9).
+- Prediction confidence score.
+- Probability distribution for all 10 digits.
+- Clear Canvas functionality.
+- Prediction history with confidence tracking.
+- Dashboard metrics for prediction activity.
+- Dark-themed Streamlit interface.
+- Model information section.
 
-## Dataset Information
+## 🧠 Model Performance
 
-| Attribute | Details |
-|---|---|
-| Dataset | Scikit-learn Digits |
-| Total samples | 1,797 |
-| Features | 64 pixel values |
-| Image dimensions | 8 × 8 |
-| Classes | 10 (digits 0–9) |
-| Training split | Approximately 77% |
-| Testing split | Approximately 23% |
-| Random state | 2 |
+| Metric | Result |
+|---|---:|
+| Dataset | MNIST |
+| Training Images | 60,000 |
+| Testing Images | 10,000 |
+| Epochs | 5 |
+| Training Accuracy | 98.87% |
+| Validation Accuracy | 98.97% |
+| Test Accuracy | **98.99%** |
+| Optimizer | Adam |
+| Loss Function | Sparse Categorical Crossentropy |
 
-## Technologies Used
+## 🏗️ CNN Architecture
+
+1. Input Layer – 28 × 28 grayscale image
+2. Conv2D – 32 filters, 3 × 3 kernel, ReLU
+3. MaxPooling2D – 2 × 2
+4. Conv2D – 64 filters, 3 × 3 kernel, ReLU
+5. MaxPooling2D – 2 × 2
+6. Flatten Layer
+7. Dense Layer – 128 neurons, ReLU
+8. Dropout – 0.3
+9. Output Layer – 10 neurons, Softmax
+
+Total trainable parameters: 225,034.
+
+## 🛠️ Technologies Used
 
 - Python
+- TensorFlow / Keras
+- Scikit-learn
 - NumPy
 - Pandas
 - Matplotlib
-- Seaborn
-- Scikit-learn
+- Pillow
+- Streamlit
 - Jupyter Notebook
 
-## Machine Learning Models
+## 📂 Project Structure
 
-Four supervised learning algorithms were implemented and compared:
+```text
+Number_Prediction/
+│
+├── app.py
+├── train_cnn.py
+├── mnist_cnn_model.keras
+├── Predicting_Numbers.ipynb
+├── requirements.txt
+├── .gitignore
+├── README.md
+└── assets/
+```
 
-1. Logistic Regression
-2. Support Vector Machine (SVM)
-3. K-Nearest Neighbors (KNN)
-4. Random Forest Classifier
+## ⚙️ Installation & Setup
 
-## Model Performance Comparison
-
-| Model | Accuracy | Weighted F1-score |
-|---|---:|---:|
-| **Support Vector Machine** | **96.86%** | **96.84%** |
-| Random Forest | 95.89% | 95.88% |
-| K-Nearest Neighbors | 95.65% | 95.61% |
-| Logistic Regression | 94.93% | 94.93% |
-
-SVM achieved the highest test accuracy and weighted F1-score among the four evaluated models.
-
-![Model Accuracy Comparison](model_comparison.png)
-
-## SVM Model Evaluation
-
-The SVM classifier achieved:
-
-- **Accuracy:** 96.86%
-- **Weighted Precision:** 0.97
-- **Weighted Recall:** 0.97
-- **Weighted F1-score:** 0.97
-
-The classification report shows strong performance across all ten digit classes.
-
-![SVM Confusion Matrix](svm_confusion_matrix.png)
-
-## Sample Predictions
-
-The following visualisation demonstrates the model's predictions against the actual digit labels.
-
-![Sample Predictions](sample_predictions.png)
-
-The model correctly identifies most displayed samples. Misclassified examples provide opportunities to investigate visually similar handwritten digits and improve classification performance.
-
-## Project Workflow
-
-1. Load the Scikit-learn Digits dataset.
-2. Explore the dataset and inspect handwritten digit images.
-3. Prepare training and testing datasets.
-4. Train multiple supervised learning models.
-5. Compare model accuracy and weighted F1-scores.
-6. Evaluate the best-performing model using a classification report and confusion matrix.
-7. Visualise sample predictions.
-
-## Getting Started
-
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/soham-fast/Number_Prediction.git
 cd Number_Prediction
 ```
 
-Install the required libraries:
+### 2. Create a virtual environment
 
 ```bash
-pip install numpy pandas matplotlib seaborn scikit-learn jupyter
+python -m venv digit_env
 ```
 
-Launch Jupyter Notebook:
+Activate it on Windows:
+
+```powershell
+.\digit_env\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
 
 ```bash
-jupyter notebook
+pip install -r requirements.txt
 ```
 
-Open `Predicting_Numbers.ipynb` and execute the notebook cells.
+### 4. Run the application
 
-## Key Learnings
+```bash
+streamlit run app.py
+```
 
-- Understanding multi-class classification.
-- Working with image-based numerical datasets.
-- Implementing and comparing supervised learning algorithms.
-- Evaluating models beyond accuracy.
-- Analysing classification errors through confusion matrices.
-- Communicating machine learning results through visualisations.
+## 🔬 Model Training
 
-## Future Improvements
+To train the CNN model again:
 
-- Build an interactive interface for handwritten digit drawing and prediction.
-- Experiment with hyperparameter tuning and cross-validation.
-- Investigate misclassified samples and improve model generalisation.
-- Explore neural networks and deep learning approaches.
+```bash
+python train_cnn.py
+```
 
-## Author
+The trained model is saved as `mnist_cnn_model.keras`.
+
+## 📈 Previous Machine Learning Experiments
+
+The original notebook also explores handwritten digit classification using traditional ML algorithms, including Logistic Regression, SVM, KNN and Random Forest.
+
+Best traditional ML result:
+
+- SVM accuracy: 96.86%
+
+The CNN model achieves 98.99% on the MNIST test dataset. These results come from different datasets and evaluation setups, so they should not be treated as a direct controlled comparison.
+
+## 🔮 Future Improvements
+
+- Deploy the application online.
+- Improve drawing preprocessing and robustness.
+- Add downloadable prediction reports.
+- Add model evaluation visualizations.
+- Explore deeper CNN architectures.
+
+## 👨‍💻 Author
 
 **Soham Kadam**
 
-Aspiring Data Scientist | Machine Learning & AI Enthusiast
+Aspiring Data Scientist | Python | Machine Learning | Deep Learning
 
-GitHub: [@soham-fast](https://github.com/soham-fast)
+GitHub: [soham-fast](https://github.com/soham-fast)
 
 ---
 
-*Built as a hands-on exploration of machine learning and handwritten digit recognition.*
+*Built with Python, TensorFlow and curiosity.*
