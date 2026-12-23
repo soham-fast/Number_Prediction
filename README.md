@@ -1,8 +1,9 @@
-# ✍️ DigitAI – Handwritten Digit Recognition
+### ✍️ DigitAI – Handwritten Digit Recognition
+- CNN-based handwritten digit recognition using TensorFlow and MNIST.
+- Achieved **98.99% test accuracy**.
+- Interactive Streamlit application with live predictions and confidence scores.
+- [Live Demo](https://digitai-soham.streamlit.app/) | [Source Code](https://github.com/soham-fast/Number_Prediction)
 
-### 🚀 Live Demo
-
-**[Try DigitAI Online](https://digitai-soham.streamlit.app/)** | **[View Source Code](https://github.com/soham-fast/Number_Prediction)**
 
 Draw a digit from 0–9 and see the CNN model predict it instantly!
 
