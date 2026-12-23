@@ -1,5 +1,11 @@
 # ✍️ DigitAI – Handwritten Digit Recognition
 
+### 🚀 Live Demo
+
+**[Try DigitAI Online](https://digitai-soham.streamlit.app/)** | **[View Source Code](https://github.com/soham-fast/Number_Prediction)**
+
+Draw a digit from 0–9 and see the CNN model predict it instantly!
+
 An end-to-end Machine Learning project that recognizes handwritten digits (0–9) using a Convolutional Neural Network (CNN), with an interactive Streamlit application.
 
 ## 🚀 Project Overview
