@@ -16,6 +16,14 @@ The CNN model is trained on the MNIST dataset and achieves **98.99% test accurac
 
 ## ✨ Features
 
+## 🖥️ Application Preview
+
+### DigitAI Dashboard
+![DigitAI Dashboard](assets/digitai_dashboard.png)
+
+### Live Digit Prediction
+![Digit Prediction](assets/digit_prediction.png)
+
 - Interactive handwritten digit drawing canvas.
 - CNN-based digit prediction (0–9).
 - Prediction confidence score.
